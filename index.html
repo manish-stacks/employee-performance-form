@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Employee Monthly Performance Evaluation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap">
+<style>
+:root {
+  --bg: #f1f5f9;
+  --bg-accent: radial-gradient(circle at 15% 0%, rgba(79, 70, 229, 0.08), transparent 45%),
+               radial-gradient(circle at 85% 10%, rgba(14, 165, 233, 0.08), transparent 40%);
+  --card: #ffffff;
+  --surface: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --brand: #4f46e5;
+  --brand-2: #0ea5e9;
+  --brand-soft: rgba(79, 70, 229, 0.08);
+  --shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.12), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+
+  /* Semantic Rating Colors */
+  --r1: #ef4444; --r1-bg: rgba(239, 68, 68, 0.1);
+  --r2: #f97316; --r2-bg: rgba(249, 115, 22, 0.1);
+  --r3: #eab308; --r3-bg: rgba(234, 179, 8, 0.12);
+  --r4: #0ea5e9; --r4-bg: rgba(14, 165, 233, 0.1);
+  --r5: #10b981; --r5-bg: rgba(16, 185, 129, 0.12);
+
+  --radius: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1120;
+    --bg-accent: radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.14), transparent 45%),
+                 radial-gradient(circle at 85% 10%, rgba(14, 165, 233, 0.1), transparent 40%);
+    --card: #111827;
+    --surface: #1e293b;
+    --surface-hover: #263349;
+    --ink: #f8fafc;
+    --ink-2: #cbd5e1;
+    --muted: #94a3b8;
+    --line: #1f2937;
+    --line-strong: #334155;
+    --brand: #6366f1;
+    --brand-2: #38bdf8;
+    --brand-soft: rgba(99, 102, 241, 0.15);
+    --shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.55);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1120;
+  --bg-accent: radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.14), transparent 45%),
+               radial-gradient(circle at 85% 10%, rgba(14, 165, 233, 0.1), transparent 40%);
+  --card: #111827;
+  --surface: #1e293b;
+  --surface-hover: #263349;
+  --ink: #f8fafc;
+  --ink-2: #cbd5e1;
+  --muted: #94a3b8;
+  --line: #1f2937;
+  --line-strong: #334155;
+  --brand: #6366f1;
+  --brand-2: #38bdf8;
+  --brand-soft: rgba(99, 102, 241, 0.15);
+  --shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.55);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 84px; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  background-image: var(--bg-accent);
+  color: var(--ink);
+  font: 14px/1.55 "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  padding: 16px 14px 64px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top Sticky Toolbar */
+.toolbar {
+  position: sticky;
+  top: 12px;
+  z-index: 40;
+  max-width: 900px;
+  margin: 0 auto 18px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toolbar-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--r5);
+  box-shadow: 0 0 0 3px var(--r5-bg);
+  flex-shrink: 0;
+}
+
+.btns {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+button, .btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 8px 13px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+button svg, .btn-link svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.36);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+.btn-ghost {
+  background: var(--surface);
+  color: var(--ink-2);
+  border-color: var(--line);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn-icon {
+  padding: 8px 10px;
+}
+
+/* Main Evaluation Sheet */
+.sheet {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* Executive Header */
+.head {
+  position: relative;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
+  color: #fff;
+  padding: 28px 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+
+.head::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -80px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+.head-left { position: relative; z-index: 1; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #a5b4fc;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.head h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.head p {
+  margin: 5px 0 0;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.month-badge {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  padding: 10px 20px;
+  text-align: center;
+  min-width: 148px;
+}
+
+.month-badge small {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #a5b4fc;
+  margin-bottom: 2px;
+}
+
+.month-badge strong {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #fff;
+}
+
+/* Sheet Body */
+.body {
+  padding: 28px 34px 34px;
+}
+
+/* Metadata Grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+@media (max-width: 720px) {
+  .info-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 460px) {
+  .info-grid { grid-template-columns: 1fr; }
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 6px;
+}
+
+.field input {
+  width: 100%;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.field input::placeholder, textarea::placeholder {
+  color: var(--muted);
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.field input:focus, textarea:focus {
+  border-color: var(--brand);
+  background: var(--card);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+/* Section Headings */
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 6px 0 12px;
+}
+
+h2 {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink-2);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+h2::before {
+  content: "";
+  width: 4px;
+  height: 15px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--brand), var(--brand-2));
+}
+
+.legend {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.legend span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Criteria Rows */
+.criteria-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 15px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.row:hover {
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+
+.row-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.row-num {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 11.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.row-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  min-width: 118px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.badge-1 { color: var(--r1); background: var(--r1-bg); }
+.badge-2 { color: var(--r2); background: var(--r2-bg); }
+.badge-3 { color: var(--r3); background: var(--r3-bg); }
+.badge-4 { color: var(--r4); background: var(--r4-bg); }
+.badge-5 { color: var(--r5); background: var(--r5-bg); }
+
+.pills {
+  display: inline-flex;
+  background: var(--surface);
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  gap: 3px;
+}
+
+.pills input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pills label {
+  width: 34px;
+  height: 30px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--muted);
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.pills label:hover {
+  color: var(--ink);
+  background: var(--card);
+}
+
+.pills input[value="1"]:checked + label { background: var(--r1); color: #fff; box-shadow: 0 2px 8px rgba(239,68,68,0.35); }
+.pills input[value="2"]:checked + label { background: var(--r2); color: #fff; box-shadow: 0 2px 8px rgba(249,115,22,0.35); }
+.pills input[value="3"]:checked + label { background: var(--r3); color: #fff; box-shadow: 0 2px 8px rgba(234,179,8,0.35); }
+.pills input[value="4"]:checked + label { background: var(--r4); color: #fff; box-shadow: 0 2px 8px rgba(14,165,233,0.35); }
+.pills input[value="5"]:checked + label { background: var(--r5); color: #fff; box-shadow: 0 2px 8px rgba(16,185,129,0.35); }
+
+/* KPI Score Dashboard */
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 700px) {
+  .score-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi small {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.kpi-val {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.kpi-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.kpi-perf {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.ring-wrap {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+}
+
+.ring-wrap svg {
+  width: 52px;
+  height: 52px;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 5;
+}
+
+.ring-fg {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s ease, stroke 0.25s ease;
+}
+
+.ring-txt {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* Textareas */
+.comments-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 680px) {
+  .comments-grid { grid-template-columns: 1fr; }
+}
+
+.comment-box label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 6px;
+}
+
+textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  resize: vertical;
+  min-height: 96px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+/* Signatures */
+.sign-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.sign-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 20px 16px;
+  text-align: center;
+}
+
+.sign-ink {
+  height: 44px;
+  font-family: "Dancing Script", "Segoe Script", "Brush Script MT", cursive;
+  font-size: 30px;
+  color: var(--brand);
+  line-height: 44px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sign-line {
+  border-top: 1.5px solid var(--line-strong);
+  margin-top: 4px;
+  padding-top: 7px;
+}
+
+.sign-name {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sign-role {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.sign-date {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* Email Panel */
+.mail-panel {
+  max-width: 900px;
+  margin: 18px auto 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 26px;
+  display: none;
+  box-shadow: var(--shadow);
+  animation: slideUp 0.2s ease;
+}
+
+.mail-panel.on { display: block; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.mail-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+.mail-head p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+
+.mail-lbl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.mail-panel textarea {
+  min-height: 52px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.mail-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.btn-sm { padding: 5px 11px; font-size: 12px; border-radius: 8px; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(20px);
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  z-index: 99;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.toast.on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive Mobile */
+@media (max-width: 600px) {
+  .head, .body { padding-left: 18px; padding-right: 18px; }
+  .row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .row-badge { display: none; }
+  .pills { justify-self: start; }
+  .sign-grid { grid-template-columns: 1fr; gap: 14px; }
+}
+
+/* Print / A4 Optimization */
+@media print {
+  @page { size: A4; margin: 7mm; }
+  :root, :root[data-theme="dark"] {
+    --bg: #fff;
+    --card: #fff;
+    --surface: #f8fafc;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --brand: #4f46e5;
+    --brand-2: #0ea5e9;
+  }
+  body { background: #fff; padding: 0; font-size: 12px; }
+  .toolbar, .mail-panel, .toast { display: none !important; }
+  .sheet { box-shadow: none; border: none; border-radius: 0; max-width: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .head { padding: 18px 24px; }
+  .body { padding: 18px 24px 20px; }
+  .info-grid { margin-bottom: 14px; gap: 10px; }
+  .criteria-list { gap: 5px; margin-bottom: 14px; }
+  .row { padding: 6px 12px; break-inside: avoid; }
+  .score-grid { margin-bottom: 14px; gap: 10px; }
+  .kpi { padding: 10px 12px; }
+  .comments-grid { margin-bottom: 14px; gap: 12px; }
+  textarea { min-height: 66px; resize: none; padding: 8px 10px; }
+  .sign-grid { margin-top: 14px; padding-top: 12px; gap: 20px; }
+  .sign-box { padding: 8px 14px 10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-info">
+    <span class="status-dot" title="Auto-saved locally"></span>
+    <span>Edit details → Download PDF or Copy Email</span>
+  </div>
+  <div class="btns">
+    <button class="btn-ghost btn-icon" onclick="resetForm()" title="Reset Form">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+    <button class="btn-ghost btn-icon" onclick="setTheme()" title="Toggle Dark/Light Theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    </button>
+    <button class="btn-ghost" onclick="copyHrMail()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+      Copy HR Email
+    </button>
+    <button class="btn-ghost" onclick="toggleMail()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      Email Text
+    </button>
+    <button class="btn-ghost" onclick="window.print()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+      Print
+    </button>
+    <button class="btn-primary" id="pdfBtn" onclick="savePdf()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+      Download PDF
+    </button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="head">
+    <div class="head-left">
+      <div class="eyebrow">HR Performance Review</div>
+      <h1>Employee Monthly Performance Evaluation</h1>
+      <p>Standardized 8-Point Assessment · Rating Scale 1 (Poor) to 5 (Excellent)</p>
+    </div>
+    <div class="month-badge">
+      <small>Evaluation Period</small>
+      <strong id="mlabel">----</strong>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="info-grid">
+      <div class="field">
+        <label for="emp">Employee Name</label>
+        <input id="emp" placeholder="e.g. Rahul Sharma" value="">
+      </div>
+      <div class="field">
+        <label for="dept">Department</label>
+        <input id="dept" placeholder="e.g. Operations" value="">
+      </div>
+      <div class="field">
+        <label for="tl">Team Leader (TL)</label>
+        <input id="tl" placeholder="e.g. Priya" value="">
+      </div>
+      <div class="field">
+        <label for="month">Evaluation Month</label>
+        <input type="month" id="month" value="">
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>Evaluation Criteria</h2>
+      <div class="legend">
+        <span><i style="background:var(--r1)"></i>1 Poor</span>
+        <span><i style="background:var(--r2)"></i>2 Needs Improvement</span>
+        <span><i style="background:var(--r3)"></i>3 Average</span>
+        <span><i style="background:var(--r4)"></i>4 Good</span>
+        <span><i style="background:var(--r5)"></i>5 Excellent</span>
+      </div>
+    </div>
+
+    <div class="criteria-list" id="rows"></div>
+
+    <div class="score-grid">
+      <div class="kpi">
+        <small>Total Score</small>
+        <div class="kpi-val" id="total">32 / 40</div>
+        <div class="kpi-sub">Across 8 criteria</div>
+      </div>
+      <div class="kpi">
+        <small>Average Rating</small>
+        <div class="kpi-val" id="avg">4.0</div>
+        <div class="kpi-sub">Out of 5.0 max</div>
+      </div>
+      <div class="kpi">
+        <small>Overall Grade</small>
+        <div class="kpi-val" id="grade" style="color:var(--r4)">Good</div>
+        <div class="kpi-sub" id="gradeSub">Meets expectations</div>
+      </div>
+      <div class="kpi kpi-perf">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 56 56">
+            <circle class="ring-bg" cx="28" cy="28" r="23"></circle>
+            <circle class="ring-fg" id="ring" cx="28" cy="28" r="23" stroke-dasharray="144.51" stroke-dashoffset="28.9"></circle>
+          </svg>
+          <div class="ring-txt" id="pct">80%</div>
+        </div>
+        <div>
+          <small style="display:block;margin-bottom:2px">Performance</small>
+          <div class="kpi-sub" style="margin-top:0">Overall score index</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>Comments &amp; Recommendations</h2>
+    </div>
+    <div class="comments-grid">
+      <div class="comment-box">
+        <label for="c1">Overall Evaluation Comments</label>
+        <textarea id="c1">Maintains positive relationships with colleagues, demonstrates discipline and responsibility while communicating with clients, and completes assigned tasks efficiently within deadlines.</textarea>
+      </div>
+      <div class="comment-box">
+        <label for="c2">Manager’s Summary &amp; Strengths Observed</label>
+        <textarea id="c2">Good</textarea>
+      </div>
+    </div>
+
+    <div class="sign-grid">
+      <div class="sign-box">
+        <div class="sign-ink" id="sigTl">Priya</div>
+        <div class="sign-line">
+          <span class="sign-name" id="sigTlName">Priya</span>
+          <span class="sign-role">Team Leader Signature</span>
+          <div class="sign-date" id="sigDate"></div>
+        </div>
+      </div>
+      <div class="sign-box">
+        <div class="sign-ink">&nbsp;</div>
+        <div class="sign-line">
+          <span class="sign-name">&nbsp;</span>
+          <span class="sign-role">Manager Signature</span>
+          <div class="sign-date">&nbsp;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mail-panel" id="mail">
+  <div class="mail-head">
+    <div>
+      <h3>Ready-to-Send HR Email</h3>
+      <p>Copy the Subject and Message below, or open directly in your email client and attach the downloaded PDF.</p>
+    </div>
+    <button class="btn-ghost btn-sm" onclick="toggleMail()">Close</button>
+  </div>
+  <div class="mail-lbl">
+    <span>Subject</span>
+    <button class="btn-ghost btn-sm" onclick="cp('mSub')">Copy Subject</button>
+  </div>
+  <textarea id="mSub" rows="1" readonly></textarea>
+  <div class="mail-lbl">
+    <span>Message Body</span>
+    <button class="btn-ghost btn-sm" onclick="cp('mBody')">Copy Message</button>
+  </div>
+  <textarea id="mBody" rows="12" readonly style="min-height:230px"></textarea>
+  <div class="mail-actions">
+    <button class="btn-primary btn-sm" onclick="cp('both')">Copy Subject + Message</button>
+    <a class="btn-ghost btn-sm btn-link" id="mailtoBtn" href="#">Open in Mail App</a>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+var items = [
+  "Job Performance",
+  "Behaviour with Team",
+  "Punctuality",
+  "Discipline",
+  "Initiative & Creativity",
+  "Problem Solving",
+  "Task Completion & Follow-Through",
+  "Compliance with Company Policies"
+];
+var names = { 1: "Poor", 2: "Needs Improvement", 3: "Average", 4: "Good", 5: "Excellent" };
+var subs = {
+  1: "Immediate action required",
+  2: "Requires coaching",
+  3: "Satisfactory baseline",
+  4: "Consistently reliable",
+  5: "Exceeds expectations"
+};
+var colors = { 1: "var(--r1)", 2: "var(--r2)", 3: "var(--r3)", 4: "var(--r4)", 5: "var(--r5)" };
+var MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+var STORE_KEY = "emp_eval_v2";
+
+function $(i) { return document.getElementById(i); }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+// Default month to current YYYY-MM if empty
+(function initDefaultMonth() {
+  var d = new Date();
+  var ym = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  $("month").value = ym;
+})();
+
+var rows = $("rows");
+items.forEach(function (t, i) {
+  var num = String(i + 1).padStart(2, "0");
+  var h = '<div class="row">' +
+    '<div class="row-title"><span class="row-num">' + num + '</span><span>' + esc(t) + '</span></div>' +
+    '<span class="row-badge badge-4" id="lab' + i + '">Good</span>' +
+    '<div class="pills">';
+  for (var n = 1; n <= 5; n++) {
+    h += '<input type="radio" name="r' + i + '" id="r' + i + '_' + n + '" value="' + n + '"' + (n === 4 ? ' checked' : '') + '>' +
+         '<label for="r' + i + '_' + n + '" title="' + n + ' · ' + names[n] + '">' + n + '</label>';
+  }
+  rows.insertAdjacentHTML("beforeend", h + '</div></div>');
+});
+
+function rating(i) {
+  var c = document.querySelector('input[name="r' + i + '"]:checked');
+  return c ? +c.value : 0;
+}
+
+function calc() {
+  var s = 0, max = items.length * 5;
+  for (var i = 0; i < items.length; i++) {
+    var v = rating(i);
+    s += v;
+    var badge = $("lab" + i);
+    badge.textContent = names[v] || "";
+    badge.className = "row-badge badge-" + v;
+  }
+  var a = s / items.length;
+  var gIdx = Math.max(1, Math.round(a));
+  $("total").textContent = s + " / " + max;
+  $("avg").textContent = a.toFixed(1);
+  $("grade").textContent = names[gIdx];
+  $("grade").style.color = colors[gIdx];
+  $("gradeSub").textContent = subs[gIdx];
+
+  var p = Math.round((s / max) * 100);
+  $("pct").textContent = p + "%";
+  var circ = 2 * Math.PI * 23; // 144.51
+  var ring = $("ring");
+  ring.style.strokeDashoffset = circ * (1 - p / 100);
+  ring.style.stroke = colors[gIdx];
+
+  buildMail();
+  saveState();
+}
+
+function mlabel() {
+  var v = $("month").value;
+  if (!v) return "----";
+  var p = v.split("-");
+  return MON[+p[1] - 1] + "-" + p[0];
+}
+
+function refresh() {
+  var m = mlabel();
+  $("mlabel").textContent = m;
+  var tl = $("tl").value.trim();
+  $("sigTl").textContent = tl || "—";
+  $("sigTlName").textContent = tl || "—";
+  var d = new Date();
+  $("sigDate").textContent = "Date: " + d.getDate() + " " + MON[d.getMonth()] + " " + d.getFullYear();
+  var emp = $("emp").value.trim();
+  document.title = "Performance Evaluation" + (emp ? " - " + emp : "") + (m !== "----" ? " - " + m : "");
+  buildMail();
+  saveState();
+}
+
+function buildMail() {
+  var m = mlabel();
+  var e = $("emp").value.trim() || "[Employee Name]";
+  var dept = $("dept").value.trim() || "[Department]";
+  var tl = $("tl").value.trim() || "[Team Leader]";
+  var sub = "Employee Monthly Performance Evaluation – " + e + " – " + m;
+  var s = 0, lines = "";
+  for (var i = 0; i < items.length; i++) {
+    var v = rating(i);
+    s += v;
+    lines += (i + 1) + ". " + items[i] + ": " + v + "/5 (" + names[v] + ")\n";
+  }
+  var avg = (s / items.length).toFixed(1);
+  var grade = names[Math.max(1, Math.round(s / items.length))];
+  var body = "Dear Sir/Ma’am,\n\nPlease find attached the monthly performance evaluation of " + e + " (" + dept + ") for " + m + ".\n\n" +
+    "Team Leader: " + tl + "\nTotal Score: " + s + " / " + (items.length * 5) + "\nAverage Rating: " + avg + " / 5 (" + grade + ")\n\n" +
+    "Ratings:\n" + lines + "\nComments:\n" + $("c1").value.trim() + "\n\nStrengths Observed: " + $("c2").value.trim() + "\n\nRegards,\n" + tl + "\nTeam Leader";
+  $("mSub").value = sub;
+  $("mBody").value = body;
+  $("mailtoBtn").href = "mailto:hr@hoverbusinessservices.com?subject=" + encodeURIComponent(sub) + "&body=" + encodeURIComponent(body);
+}
+
+function saveState() {
+  try {
+    var ratings = [];
+    for (var i = 0; i < items.length; i++) ratings.push(rating(i));
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      emp: $("emp").value,
+      dept: $("dept").value,
+      tl: $("tl").value,
+      month: $("month").value,
+      c1: $("c1").value,
+      c2: $("c2").value,
+      ratings: ratings
+    }));
+  } catch (e) {}
+}
+
+function loadState() {
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    var data = JSON.parse(raw);
+    if (data.emp !== undefined) $("emp").value = data.emp;
+    if (data.dept !== undefined) $("dept").value = data.dept;
+    if (data.tl !== undefined) $("tl").value = data.tl;
+    if (data.month) $("month").value = data.month;
+    if (data.c1 !== undefined) $("c1").value = data.c1;
+    if (data.c2 !== undefined) $("c2").value = data.c2;
+    if (Array.isArray(data.ratings)) {
+      data.ratings.forEach(function (val, idx) {
+        var el = $("r" + idx + "_" + val);
+        if (el) el.checked = true;
+      });
+    }
+  } catch (e) {}
+}
+
+function resetForm() {
+  if (!confirm("Reset all fields and ratings to default?")) return;
+  localStorage.removeItem(STORE_KEY);
+  $("emp").value = "";
+  $("dept").value = "";
+  $("tl").value = "";
+  var d = new Date();
+  $("month").value = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  $("c1").value = "Maintains positive relationships with colleagues, demonstrates discipline and responsibility while communicating with clients, and completes assigned tasks efficiently within deadlines.";
+  $("c2").value = "Good";
+  for (var i = 0; i < items.length; i++) {
+    var el = $("r" + i + "_4");
+    if (el) el.checked = true;
+  }
+  refresh();
+  calc();
+  toast("Form reset ✓");
+}
+
+function toast(t) {
+  var x = $("toast");
+  x.textContent = t;
+  x.classList.add("on");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(function () { x.classList.remove("on"); }, 2200);
+}
+
+function cp(id) {
+  var txt = id === "both" ? "Subject: " + $("mSub").value + "\n\n" + $("mBody").value : $(id).value;
+  function fb() {
+    var t = document.createElement("textarea");
+    t.value = txt;
+    t.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(t);
+    t.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(t);
+    toast(ok ? "Copied ✓" : "Copy failed – press Ctrl+C");
+  }
+  try {
+    navigator.clipboard.writeText(txt).then(function () { toast("Copied ✓"); }, fb);
+  } catch (e) { fb(); }
+}
+
+function toggleMail() {
+  var m = $("mail");
+  m.classList.toggle("on");
+  if (m.classList.contains("on")) {
+    buildMail();
+    m.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function setTheme() {
+  var r = document.documentElement;
+  var dark = r.getAttribute("data-theme") === "dark" ||
+    (!r.getAttribute("data-theme") && matchMedia("(prefers-color-scheme:dark)").matches);
+  r.setAttribute("data-theme", dark ? "light" : "dark");
+}
+
+function copyHrMail() {
+  var hrMail = "hr@hoverbusinessservices.com";
+  try {
+    navigator.clipboard.writeText(hrMail).then(
+      function () { toast("HR Email copied ✓"); },
+      function () { toast("Could not copy"); }
+    );
+  } catch (e) { toast("Could not copy"); }
+}
+
+async function savePdf() {
+  var btn = $("pdfBtn");
+  var origHtml = btn.innerHTML;
+  btn.disabled = true;
+  btn.textContent = "Generating PDF…";
+  try {
+    var canvas = await html2canvas($("sheet"), {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: "#ffffff",
+      onclone: function (doc) {
+        doc.documentElement.setAttribute("data-theme", "light");
+        var ta = doc.querySelectorAll("textarea");
+        for (var i = 0; i < ta.length; i++) {
+          var d = doc.createElement("div");
+          d.textContent = ta[i].value;
+          d.style.cssText = "white-space:pre-wrap;padding:12px 14px;border:1.5px solid #e2e8f0;border-radius:12px;background:#f8fafc;font:inherit;font-size:13.5px;line-height:1.55;color:#0f172a;min-height:80px";
+          ta[i].parentNode.replaceChild(d, ta[i]);
+        }
+      }
+    });
+    var J = window.jspdf.jsPDF;
+    var pdf = new J({ unit: "mm", format: "a4" });
+    var W = 210, H = 297, m = 6, w = W - 2 * m, h = canvas.height * w / canvas.width;
+    if (h > H - 2 * m) {
+      var k = (H - 2 * m) / h;
+      w = w * k;
+      h = H - 2 * m;
+    }
+    pdf.addImage(canvas.toDataURL("image/jpeg", 0.95), "JPEG", (W - w) / 2, m, w, h);
+    var empName = ($("emp").value.trim() || "Employee").replace(/\s+/g, "_");
+    var fn = "Performance_Evaluation_" + empName + "_" + mlabel() + ".pdf";
+    pdf.save(fn);
+    toast("PDF downloaded ✓");
+  } catch (e) {
+    toast("PDF failed – use Print → Save as PDF");
+  }
+  btn.disabled = false;
+  btn.innerHTML = origHtml;
+}
+
+document.addEventListener("change", function (e) {
+  if (e.target.type === "radio") calc();
+  if (e.target.id === "month") refresh();
+});
+["emp", "dept", "tl", "c1", "c2"].forEach(function (i) {
+  $(i).addEventListener("input", refresh);
+});
+window.addEventListener("beforeprint", refresh);
+
+loadState();
+refresh();
+calc();
+</script>
+</body>
+</html>
